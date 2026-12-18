@@ -1,6 +1,6 @@
 {
   "name": "@aniketshelke/stat-cards",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Lightweight, customizable header stat cards for React & Tailwind CSS",
   "main": "dist/index.js",
   "module": "dist/index.mjs",
