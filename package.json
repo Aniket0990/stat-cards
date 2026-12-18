@@ -1,0 +1,50 @@
+{
+  "name": "@aniketshelke/stat-cards",
+  "version": "1.0.0",
+  "description": "Lightweight, customizable header stat cards for React & Tailwind CSS",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Aniket0990/stat-cards.git"
+  },
+  "keywords": [
+    "react",
+    "stat-cards",
+    "header-cards",
+    "dashboard",
+    "tailwind",
+    "ui"
+  ],
+  "author": "Aniket Shelke",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/Aniket0990/stat-cards/issues"
+  },
+  "homepage": "https://github.com/Aniket0990/stat-cards#readme",
+  "peerDependencies": {
+    "react": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "react": "^19.3.1",
+    "tsup": "^9.0.0",
+    "typescript": "^5.9.3"
+  }
+}
