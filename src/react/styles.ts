@@ -3,7 +3,7 @@ import React from "react";
 const STYLE_ID = "aniketshelke-stat-cards-styles";
 
 export const STAT_CARD_CSS = `
-.sc-row {
+:where(.sc-row) {
   display: flex;
   flex-direction: row;
   align-items: stretch;
@@ -14,20 +14,20 @@ export const STAT_CARD_CSS = `
   width: 100%;
   box-sizing: border-box;
 }
-.sc-card-wrap {
+:where(.sc-card-wrap) {
   flex: 1 1 0%;
   min-width: 150px;
   display: flex;
   transition: filter 75ms cubic-bezier(0.4, 0, 0.2, 1);
   filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.06));
 }
-.sc-card-wrap:hover {
+:where(.sc-card-wrap:hover) {
   filter: brightness(1.06) drop-shadow(0 10px 15px rgba(0, 0, 0, 0.1));
 }
-.sc-card-wrap[data-active="true"] {
+:where(.sc-card-wrap[data-active="true"]) {
   filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
 }
-.sc-card {
+:where(.sc-card) {
   position: relative;
   flex: 1 1 0%;
   min-width: 150px;
@@ -45,70 +45,82 @@ export const STAT_CARD_CSS = `
   border: 0 solid transparent;
   background-clip: padding-box;
 }
-.sc-card[data-squircle="true"] {
+:where(.sc-card[data-squircle="true"]) {
   box-shadow: none;
   border-radius: 0;
   width: 100%;
 }
-.sc-card[data-active="true"]:not([data-squircle="true"]) {
+:where(.sc-card[data-active="true"]:not([data-squircle="true"])) {
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
 }
-.sc-card:hover:not([data-squircle="true"]) {
+:where(.sc-card:hover:not([data-squircle="true"])) {
   filter: brightness(1.1);
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
 }
-.sc-card:focus-visible {
+:where(.sc-card:focus-visible) {
   outline: 2px solid #3b82f6;
   outline-offset: 2px;
 }
-.sc-card[data-variant="default"] {
+:where(.sc-card[data-variant="default"]) {
   background: #ffffff;
   color: #0f172a;
   border-width: 1px;
   border-color: #e2e8f0;
 }
-.sc-card[data-variant="outline"] {
+:where(.sc-card[data-variant="outline"]) {
   background: transparent;
   color: #0f172a;
   border-width: 1px;
   border-color: #cbd5e1;
 }
-.sc-card[data-variant="glass"] {
+:where(.sc-card[data-variant="glass"]) {
   background: rgba(255, 255, 255, 0.72);
   color: #0f172a;
   border-width: 1px;
   border-color: rgba(255, 255, 255, 0.45);
   backdrop-filter: blur(12px);
 }
-.sc-card[data-variant="gradient"] {
+:where(.sc-card[data-variant="gradient"]) {
   background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
   color: #ffffff;
   border-width: 1px;
   border-color: rgba(255, 255, 255, 0.18);
 }
-.dark .sc-card[data-variant="default"],
-.sc-card[data-dark="true"][data-variant="default"] {
+:where(.dark .sc-card[data-variant="default"]),
+:where(.sc-card[data-dark="true"][data-variant="default"]) {
   background: #18181b;
   color: #f8fafc;
   border-color: #27272a;
 }
-.dark .sc-card[data-variant="outline"],
-.sc-card[data-dark="true"][data-variant="outline"] {
+:where(.dark .sc-card[data-variant="outline"]),
+:where(.sc-card[data-dark="true"][data-variant="outline"]) {
   background: transparent;
   color: #f8fafc;
   border-color: #3f3f46;
 }
-.dark .sc-card[data-variant="glass"],
-.sc-card[data-dark="true"][data-variant="glass"] {
+:where(.dark .sc-card[data-variant="glass"]),
+:where(.sc-card[data-dark="true"][data-variant="glass"]) {
   background: rgba(24, 24, 27, 0.68);
   color: #f8fafc;
   border-color: rgba(255, 255, 255, 0.14);
+}
+:where(.sc-label) {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+  opacity: 0.78;
+}
+:where(.sc-value) {
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.2;
 }
 @keyframes sc-pulse {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.45; }
 }
-.sc-skeleton {
+:where(.sc-skeleton) {
   animation: sc-pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
   background: rgba(148, 163, 184, 0.25);
   border-radius: 0.375rem;

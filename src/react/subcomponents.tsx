@@ -1,10 +1,11 @@
-import React from "react";
+import React, { useEffect } from "react";
 import {
   buildSparklinePoints,
   calculateTrend,
   formatStatNumber,
 } from "../core/format";
 import type { FormatStatNumberOptions, TrendDirection } from "../core/types";
+import { ensureStatCardStyles } from "./styles";
 
 export interface StatCardLabelProps extends React.HTMLAttributes<HTMLSpanElement> {
   children: React.ReactNode;
@@ -12,19 +13,18 @@ export interface StatCardLabelProps extends React.HTMLAttributes<HTMLSpanElement
 
 export function StatCardLabel({
   children,
+  className = "",
   style,
   ...props
 }: StatCardLabelProps) {
+  useEffect(() => {
+    ensureStatCardStyles();
+  }, []);
+
   return (
     <span
-      style={{
-        fontSize: "0.75rem",
-        fontWeight: 600,
-        textTransform: "uppercase",
-        letterSpacing: "0.025em",
-        opacity: 0.78,
-        ...style,
-      }}
+      className={className ? `sc-label ${className}` : "sc-label"}
+      style={style}
       {...props}
     >
       {children}
@@ -46,9 +46,14 @@ export function StatCardValue({
   prefix = "",
   suffix = "",
   children,
+  className = "",
   style,
   ...props
 }: StatCardValueProps) {
+  useEffect(() => {
+    ensureStatCardStyles();
+  }, []);
+
   const display =
     children !== undefined
       ? children
@@ -58,12 +63,8 @@ export function StatCardValue({
 
   return (
     <span
-      style={{
-        fontSize: "1.375rem",
-        fontWeight: 700,
-        lineHeight: 1.2,
-        ...style,
-      }}
+      className={className ? `sc-value ${className}` : "sc-value"}
+      style={style}
       {...props}
     >
       {display}

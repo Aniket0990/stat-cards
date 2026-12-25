@@ -31,8 +31,8 @@ describe("React StatCard components", () => {
     expect(screen.getByTestId("row").className).toContain("sc-row");
     const card = screen.getByTestId("card");
     expect(card.className).toContain("sc-card");
-    expect(screen.getByText("Revenue")).toBeTruthy();
-    expect(screen.getByText("$12.5K")).toBeTruthy();
+    expect(screen.getByText("Revenue").className).toContain("sc-label");
+    expect(screen.getByText("$12.5K").className).toContain("sc-value");
   });
 
   it("supports button mode, active state, and click handler", () => {
