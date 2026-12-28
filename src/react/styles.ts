@@ -31,7 +31,7 @@ export const STAT_CARD_CSS = `
     filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.1));
   }
   .sc-card-wrap[data-active="true"] {
-    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+    filter: drop-shadow(0 0 2px rgba(59, 130, 246, 0.6)) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.12));
   }
   .sc-card {
     position: relative;
@@ -52,13 +52,11 @@ export const STAT_CARD_CSS = `
     width: 100%;
   }
   .sc-card[data-active="true"]:not([data-squircle="true"]) {
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5), 0 4px 10px -1px rgba(0, 0, 0, 0.12);
   }
   .sc-card:hover:not([data-squircle="true"]) {
-    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
-  }
-  .sc-card[data-variant="gradient"]:hover:not([data-squircle="true"]) {
     filter: brightness(1.1);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
   }
   .sc-card:focus-visible {
     outline: 2px solid #3b82f6;
