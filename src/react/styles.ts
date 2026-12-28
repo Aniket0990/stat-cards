@@ -39,9 +39,12 @@ export const STAT_CARD_CSS = `
     padding: 0.5rem 0.75rem;
     box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
     transition: all 75ms cubic-bezier(0.4, 0, 0.2, 1);
-    cursor: pointer;
     box-sizing: border-box;
     background-clip: padding-box;
+  }
+  .sc-card[data-clickable="true"],
+  button.sc-card {
+    cursor: pointer;
   }
   .sc-card[data-variant] {
     border-style: solid;

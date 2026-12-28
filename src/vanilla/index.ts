@@ -62,8 +62,12 @@ export class StatCardElement extends BaseHTMLElement {
       this.style.flex = "1 1 0%";
       this.style.minWidth = "150px";
     }
+    const isClickable =
+      this.hasAttribute("clickable") ||
+      this.hasAttribute("onclick") ||
+      this.getAttribute("role") === "button";
     this.style.padding = "0.5rem 0.75rem";
-    this.style.cursor = "pointer";
+    this.style.cursor = isClickable ? "pointer" : "";
     this.style.boxSizing = "border-box";
     this.style.transition = "all 75ms cubic-bezier(0.4, 0, 0.2, 1)";
     this.style.boxShadow = active

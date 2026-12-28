@@ -31,6 +31,7 @@ describe("React StatCard components", () => {
     expect(screen.getByTestId("row").className).toContain("sc-row");
     const card = screen.getByTestId("card");
     expect(card.className).toContain("sc-card");
+    expect(card.getAttribute("data-clickable")).toBeNull();
     expect(screen.getByText("Revenue").className).toContain("sc-label");
     expect(screen.getByText("$12.5K").className).toContain("sc-value");
   });
@@ -46,6 +47,7 @@ describe("React StatCard components", () => {
     const btn = screen.getByRole("button", { name: "Click Me" });
     expect(btn.getAttribute("aria-pressed")).toBe("true");
     expect(btn.getAttribute("data-active")).toBe("true");
+    expect(btn.getAttribute("data-clickable")).toBe("true");
     fireEvent.click(btn);
     expect(onClick).toHaveBeenCalledTimes(1);
   });

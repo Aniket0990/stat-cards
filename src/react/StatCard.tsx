@@ -83,6 +83,7 @@ export function StatCard({
 
   const Tag = as;
   const isSquircle = shape === "squircle";
+  const isClickable = as === "button" || typeof props.onClick === "function";
 
   const squircleClip = isSquircle
     ? getSquircleClipPath({
@@ -126,6 +127,7 @@ export function StatCard({
       ref={cardRef as any}
       type={as === "button" ? type ?? "button" : undefined}
       data-active={active ? "true" : undefined}
+      data-clickable={isClickable ? "true" : undefined}
       data-variant={variant}
       data-dark={dark ? "true" : undefined}
       data-squircle={isSquircle ? "true" : undefined}
