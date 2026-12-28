@@ -14,10 +14,15 @@ export const STAT_CARD_CSS = `
   width: 100%;
   box-sizing: border-box;
 }
-:where(.sc-card-wrap) {
+:where(.sc-row > .sc-card),
+:where(.sc-row > .sc-card-wrap) {
   flex: 1 1 0%;
   min-width: 150px;
+}
+:where(.sc-row > .sc-card-wrap) {
   display: flex;
+}
+:where(.sc-card-wrap) {
   transition: filter 75ms cubic-bezier(0.4, 0, 0.2, 1);
   filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.06));
 }
@@ -29,18 +34,11 @@ export const STAT_CARD_CSS = `
 }
 :where(.sc-card) {
   position: relative;
-  flex: 1 1 0%;
-  min-width: 150px;
-  text-align: left;
   border-radius: 1rem;
   padding: 0.5rem 0.75rem;
   box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   transition: all 75ms cubic-bezier(0.4, 0, 0.2, 1);
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
   box-sizing: border-box;
   border: 0 solid transparent;
   background-clip: padding-box;

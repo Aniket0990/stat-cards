@@ -58,15 +58,13 @@ export class StatCardElement extends BaseHTMLElement {
 
   private applyBaseStyles(): void {
     const active = this.hasAttribute("active");
-    this.style.flex = "1 1 0%";
-    this.style.minWidth = "150px";
-    this.style.textAlign = "left";
+    if (this.parentElement?.tagName === "STAT-CARD-ROW") {
+      this.style.flex = "1 1 0%";
+      this.style.minWidth = "150px";
+    }
     this.style.padding = "0.5rem 0.75rem";
     this.style.cursor = "pointer";
-    this.style.display = "flex";
-    this.style.alignItems = "center";
-    this.style.justifyContent = "space-between";
-    this.style.gap = "0.5rem";
+    this.style.boxSizing = "border-box";
     this.style.transition = "all 75ms cubic-bezier(0.4, 0, 0.2, 1)";
     this.style.boxShadow = active
       ? "0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1)"
