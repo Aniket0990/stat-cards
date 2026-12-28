@@ -3,6 +3,7 @@ import React from "react";
 const STYLE_ID = "aniketshelke-stat-cards-styles";
 
 export const STAT_CARD_CSS = `
+@layer base {
 :where(.sc-row) {
   display: flex;
   flex-direction: row;
@@ -27,7 +28,7 @@ export const STAT_CARD_CSS = `
   filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.06));
 }
 :where(.sc-card-wrap:hover) {
-  filter: brightness(1.06) drop-shadow(0 10px 15px rgba(0, 0, 0, 0.1));
+  filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.1));
 }
 :where(.sc-card-wrap[data-active="true"]) {
   filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
@@ -40,8 +41,10 @@ export const STAT_CARD_CSS = `
   transition: all 75ms cubic-bezier(0.4, 0, 0.2, 1);
   cursor: pointer;
   box-sizing: border-box;
-  border: 0 solid transparent;
   background-clip: padding-box;
+}
+:where(.sc-card[data-variant]) {
+  border-style: solid;
 }
 :where(.sc-card[data-squircle="true"]) {
   box-shadow: none;
@@ -52,8 +55,10 @@ export const STAT_CARD_CSS = `
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
 }
 :where(.sc-card:hover:not([data-squircle="true"])) {
-  filter: brightness(1.1);
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+}
+:where(.sc-card[data-variant="gradient"]:hover:not([data-squircle="true"])) {
+  filter: brightness(1.1);
 }
 :where(.sc-card:focus-visible) {
   outline: 2px solid #3b82f6;
@@ -114,14 +119,15 @@ export const STAT_CARD_CSS = `
   font-weight: 700;
   line-height: 1.2;
 }
-@keyframes sc-pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.45; }
-}
 :where(.sc-skeleton) {
   animation: sc-pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
   background: rgba(148, 163, 184, 0.25);
   border-radius: 0.375rem;
+}
+}
+@keyframes sc-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
 }
 `;
 
