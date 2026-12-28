@@ -52,7 +52,7 @@ export const STAT_CARD_CSS = `
     width: 100%;
   }
   .sc-card[data-active="true"]:not([data-squircle="true"]) {
-    box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.6), 0 0 0 2px rgba(15, 23, 42, 0.22), 0 4px 10px -1px rgba(0, 0, 0, 0.14);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
   }
   .sc-card:hover:not([data-squircle="true"]) {
     filter: brightness(1.1);
